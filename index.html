@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu lương giáo viên TSA</title>
+<meta name="claude:search" content="Trang tra cứu lương cho giáo viên: đăng nhập bằng Google, xem lương dạy, lương đào tạo và tổng lương theo tháng, chi tiết từng lớp và cách tính. Tài khoản quản lý xem tổng quan lương tất cả giáo viên. Giao diện tông màu dịu xanh lá nhạt, kem và đào.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#ffffff; --ink:#3d4852; --muted:#7b8794; --line:#e8e2d9;
+    --sage:#8fb8a6; --sage-d:#5f9480; --sage-l:#e6f1ec;
+    --sky:#a9c6dc; --sky-l:#e9f2f8;
+    --peach:#f2c4a8; --peach-l:#fcefe6;
+    --lav:#c3b8dc; --lav-l:#f1edf8;
+    --shadow:0 6px 24px rgba(61,72,82,.07);
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    background-image:radial-gradient(circle at 10% 0%,#eaf3ee 0,transparent 40%),radial-gradient(circle at 95% 10%,#fbeee5 0,transparent 35%);
+    min-height:100vh}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 18px 60px}
+  .hidden{display:none!important}
+
+  /* Đăng nhập */
+  .login{min-height:88vh;display:grid;place-items:center}
+  .login-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:44px 38px;max-width:420px;width:100%;text-align:center;border:1px solid var(--line)}
+  .logo{width:68px;height:68px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(135deg,var(--sage-l),var(--sky-l));color:var(--sage-d);font-weight:700}
+  .login h1{font-size:22px;margin:0 0 8px}
+  .login p{color:var(--muted);margin:0 0 26px;line-height:1.55;font-size:15px}
+  #gbtn{display:flex;justify-content:center;min-height:44px}
+  .small{font-size:13px;color:var(--muted);margin-top:22px;line-height:1.5}
+  .err{background:var(--peach-l);color:#9a5a37;border-radius:12px;padding:12px 14px;margin-top:18px;font-size:14px;text-align:left}
+  .demo-btn{margin-top:14px;background:none;border:1px dashed var(--sage);color:var(--sage-d);padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+
+  /* Đầu trang */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{width:46px;height:46px;border-radius:15px;font-size:20px;margin:0}
+  .brand h2{font-size:18px;margin:0}
+  .brand span{font-size:13px;color:var(--muted)}
+  .me{display:flex;align-items:center;gap:10px;background:var(--card);padding:6px 8px 6px 6px;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .me img,.me .av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--sage-l);display:grid;place-items:center;color:var(--sage-d);font-weight:600}
+  .me b{font-size:14px;font-weight:600}
+  .badge{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--sage-l);color:var(--sage-d);font-weight:600}
+  .badge.boss{background:var(--lav-l);color:#6d5a9c}
+  .out{border:none;background:var(--bg);color:var(--muted);padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+  .out:hover{color:var(--ink)}
+
+  /* Chọn tháng / giáo viên */
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .bar label{font-size:13px;color:var(--muted);margin-right:4px}
+  .chip{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);transition:.15s}
+  .chip:hover{border-color:var(--sage)}
+  .chip.on{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+  .chip.t.on{background:#8b7fb5;border-color:#8b7fb5}
+
+  /* Thẻ tổng */
+  .hello{margin:18px 0 16px}
+  .hello h3{margin:0 0 4px;font-size:21px}
+  .hello p{margin:0;color:var(--muted);font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .card{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;opacity:.55}
+  .card.c1::after{background:var(--sky-l)} .card.c2::after{background:var(--peach-l)} .card.c3::after{background:var(--sage-l)}
+  .card .lb{font-size:13px;color:var(--muted);position:relative;z-index:1}
+  .card .vl{font-size:26px;font-weight:700;margin:6px 0 2px;position:relative;z-index:1;letter-spacing:-.3px}
+  .card .sub{font-size:12px;color:var(--muted);position:relative;z-index:1}
+  .card.c3{background:linear-gradient(135deg,#f0f7f3,#ffffff)}
+  .card.c3 .vl{color:var(--sage-d)}
+
+  /* Bảng */
+  .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:6px 6px 10px;margin-bottom:18px;overflow-x:auto}
+  .panel h4{margin:14px 16px 8px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  td{padding:12px 16px;border-bottom:1px solid #f1ece5}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.sum td{font-weight:700;background:#faf8f4;border-bottom:none}
+  tbody tr:hover td{background:#fbfaf7}
+  .pill{display:inline-block;background:var(--sky-l);color:#4f7896;border-radius:8px;padding:3px 9px;font-weight:600;font-size:13px}
+  .link{color:var(--sage-d);cursor:pointer;font-weight:600}
+  .link:hover{text-decoration:underline}
+  .note{margin:6px 16px 6px;font-size:13px;color:var(--muted);background:var(--peach-l);border-radius:10px;padding:10px 12px}
+
+  /* Cách tính */
+  .how{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:20px 22px}
+  .how h4{margin:0 0 14px;font-size:16px}
+  .step{display:flex;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+  .step:first-of-type{border-top:none}
+  .num{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .s1 .num{background:var(--sky-l);color:#4f7896} .s2 .num{background:var(--sage-l);color:var(--sage-d)}
+  .s3 .num{background:var(--lav-l);color:#6d5a9c} .s4 .num{background:var(--peach-l);color:#9a5a37} .s5 .num{background:#eef2e4;color:#6b7d43}
+  .step b{display:block;margin-bottom:3px;font-size:14.5px}
+  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .ex{display:inline-block;margin-top:6px;background:#f7f5f0;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .loading{text-align:center;color:var(--muted);padding:60px 0}
+  .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--sage-l);border-top-color:var(--sage);animation:s 1s linear infinite;margin:0 auto 12px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+  @media (max-width:720px){.cards{grid-template-columns:1fr}.card .vl{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <section id="loginView" class="login">
+    <div class="login-card">
+      <div class="logo">₫</div>
+      <h1>Tra cứu lương giáo viên TSA</h1>
+      <p>Đăng nhập bằng Gmail đã đăng ký với trung tâm để xem bảng lương của bạn.</p>
+      <div id="gbtn"></div>
+      <div id="loginErr" class="err hidden"></div>
+      <div id="demoBox" class="hidden">
+        <button class="demo-btn" type="button" data-boss="0">Xem thử: giáo viên</button>
+        <button class="demo-btn" type="button" data-boss="1">Xem thử: quản lý</button>
+        <div class="small" style="margin-top:8px">Dữ liệu mẫu, không phải số thật.</div>
+      </div>
+      <div class="small">Mỗi giáo viên chỉ xem được bảng lương của chính mình.<br>Thông tin được lấy trực tiếp từ bảng lương của trung tâm.</div>
+    </div>
+  </section>
+
+  <!-- MÀN HÌNH CHÍNH -->
+  <section id="appView" class="hidden">
+    <div class="top">
+      <div class="brand"><div class="logo">₫</div><div><h2>Bảng lương giáo viên TSA</h2><span>Đơn vị trong bảng: nghìn đồng</span></div></div>
+      <div class="me"><span id="meAv"></span><div><b id="meName"></b> <span id="meBadge" class="badge"></span></div><button class="out" id="logout" type="button">Đăng xuất</button></div>
+    </div>
+
+    <div id="loading" class="loading"><div class="spin"></div>Đang tải bảng lương…</div>
+    <div id="appErr" class="err hidden"></div>
+
+    <div id="content" class="hidden">
+      <div class="bar" id="monthBar"><label>Tháng</label></div>
+      <div class="bar hidden" id="teacherBar"><label>Giáo viên</label></div>
+
+      <div id="overview" class="hidden">
+        <div class="hello"><h3 id="ovTitle"></h3><p>Bấm vào tên giáo viên để xem chi tiết từng lớp.</p></div>
+        <div class="cards">
+          <div class="card c1"><div class="lb">Tổng lương dạy</div><div class="vl" id="ovDay"></div><div class="sub" id="ovDayK"></div></div>
+          <div class="card c2"><div class="lb">Tổng lương đào tạo</div><div class="vl" id="ovDt"></div><div class="sub" id="ovDtK"></div></div>
+          <div class="card c3"><div class="lb">Tổng chi lương</div><div class="vl" id="ovTong"></div><div class="sub" id="ovTongK"></div></div>
+        </div>
+        <div class="panel"><h4>Lương từng giáo viên</h4>
+          <table><thead><tr><th>Giáo viên</th><th class="n">Lương dạy</th><th class="n">Lương đào tạo</th><th class="n">Tổng lương</th></tr></thead><tbody id="ovBody"></tbody></table>
+        </div>
+      </div>
+
+      <div id="detail" class="hidden">
+        <div class="hello"><h3 id="dtTitle"></h3><p id="dtSub"></p></div>
+        <div class="cards">
+          <div class="card c1"><div class="lb">Lương dạy</div><div class="vl" id="cDay"></div><div class="sub" id="cDayK"></div></div>
+          <div class="card c2"><div class="lb">Lương đào tạo (dẫn dắt 3%)</div><div class="vl" id="cDt"></div><div class="sub" id="cDtK"></div></div>
+          <div class="card c3"><div class="lb">Tổng lương nhận</div><div class="vl" id="cTong"></div><div class="sub" id="cTongK"></div></div>
+        </div>
+        <div class="panel"><h4>Chi tiết theo lớp</h4>
+          <table><thead><tr><th>Lớp</th><th class="n">Số lượt giảng dạy</th><th class="n">Lương 1 lượt</th><th class="n">Thành tiền</th></tr></thead><tbody id="dtBody"></tbody></table>
+          <div id="dtNote" class="note hidden"></div>
+        </div>
+        <div class="how">
+          <h4>Lương của bạn được tính như thế nào?</h4>
+          <div class="step s1"><div class="num">1</div><div><b>Đếm số lượt giảng dạy</b><p>Mỗi buổi học, số lượt = sĩ số lớp − số học sinh vắng. Cộng tất cả các buổi trong tháng của lớp đó.</p></div></div>
+          <div class="step s2"><div class="num">2</div><div><b>Tính tiền từng lớp</b><p>Thành tiền = số lượt giảng dạy × lương 1 lượt của lớp (mức lương 1 lượt do trung tâm quy định riêng cho từng lớp).</p><span class="ex" id="exLop"></span></div></div>
+          <div class="step s3"><div class="num">3</div><div><b>Cộng lương dạy</b><p>Lương dạy = tổng thành tiền của tất cả các lớp bạn dạy trong tháng.</p><span class="ex" id="exDay"></span></div></div>
+          <div class="step s4"><div class="num">4</div><div><b>Lương đào tạo (chỉ giáo viên dẫn dắt)</b><p>Giáo viên dẫn dắt được thêm 3%: lấy tổng lương các lớp được tính ÷ 0,25 × 3%. Các lớp được tính ghi trong phần ghi chú ở bảng trên.</p><span class="ex" id="exDt"></span></div></div>
+          <div class="step s5"><div class="num">5</div><div><b>Tổng lương nhận</b><p>Tổng lương = lương dạy + lương đào tạo. Các số trong bảng tính theo đơn vị nghìn đồng.</p><span class="ex" id="exTong"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Có thắc mắc về bảng lương, vui lòng liên hệ quản lý trung tâm.</footer>
+</div>
+
+<script>
+/* ====== 2 DÒNG CẦN ĐIỀN ====== */
+const CLIENT_ID = '248409830694-9rktg9mou3qpajp4dd1kgdfv9bdtshn5.apps.googleusercontent.com';
+const API_URL   = 'https://script.google.com/macros/s/AKfycbywxW-9UaEH3t_u5sRHl2Rmqn6n0dqb21f_uWI2IT1Rd6zz_FCAC8Q0SV6P60ZiLbl_zQ/exec';
+/* ============================= */
+
+const $ = id => document.getElementById(id);
+const configured = !CLIENT_ID.startsWith('DAN_') && !API_URL.startsWith('DAN_');
+const fmt = v => new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(v||0);
+const dong = v => new Intl.NumberFormat('vi-VN').format(Math.round((v||0)*1000)) + ' đ';
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA=null, curMonth=null, curTeacher=null, TOKEN=null;
+
+function store(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+
+function showLoginErr(m){const e=$('loginErr');e.textContent=m;e.classList.remove('hidden')}
+
+window.addEventListener('load',()=>{
+  if(!configured || new URLSearchParams(location.search).has('demo')) $('demoBox').classList.remove('hidden');
+  document.querySelectorAll('#demoBox .demo-btn').forEach(b=>b.onclick=()=>startDemo(b.dataset.boss==='1'));
+  $('logout').onclick=logout;
+  if(!configured){ showLoginErr('Trang chưa được cấu hình đăng nhập (thiếu CLIENT_ID / API_URL). Bạn có thể bấm "Xem thử" bên dưới.'); return; }
+  const tryInit=()=>{
+    if(!window.google||!google.accounts){return setTimeout(tryInit,150)}
+    google.accounts.id.initialize({client_id:CLIENT_ID,callback:r=>onLogin(r.credential),auto_select:true,ux_mode:'popup'});
+    google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',locale:'vi',width:280});
+    const saved=load('tsa_token');
+    if(saved && tokenAlive(saved)) onLogin(saved);
+  };
+  tryInit();
+});
+
+function decode(t){try{const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p))))}catch(e){return {}}}
+function tokenAlive(t){const p=decode(t);return p.exp && p.exp*1000>Date.now()+60000}
+
+async function onLogin(token){
+  TOKEN=token; store('tsa_token',token);
+  $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+  $('loading').classList.remove('hidden'); $('content').classList.add('hidden'); $('appErr').classList.add('hidden');
+  try{
+    const res=await fetch(API_URL,{method:'POST',body:JSON.stringify({token}),redirect:'follow'});
+    const d=await res.json();
+    if(!d.ok){
+      if(d.code==='AUTH'){store('tsa_token',null);return backToLogin(d.error)}
+      $('loading').classList.add('hidden'); const e=$('appErr'); e.textContent=d.error; e.classList.remove('hidden');
+      setMe({name:decode(token).email||'',role:'giao_vien',picture:decode(token).picture}); return;
+    }
+    render(d);
+  }catch(err){
+    $('loading').classList.add('hidden'); const e=$('appErr');
+    e.textContent='Không kết nối được máy chủ. Vui lòng thử lại sau ít phút.'; e.classList.remove('hidden');
+  }
+}
+
+function backToLogin(msg){ $('appView').classList.add('hidden'); $('loginView').classList.remove('hidden'); if(msg) showLoginErr(msg); }
+function logout(){
+  store('tsa_token',null); DATA=null; TOKEN=null;
+  try{google.accounts.id.disableAutoSelect()}catch(e){}
+  $('loginErr').classList.add('hidden'); backToLogin();
+}
+
+function setMe(u){
+  $('meName').textContent=u.name||u.email;
+  $('meAv').innerHTML=u.picture?`<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">`:`<div class="av">${esc(((u.name||'').replace(/[^\p{L} ]/gu,'').trim().split(/\s+/).pop()||'?')[0])}</div>`;
+  const b=$('meBadge'); b.textContent=u.role==='quan_ly'?'Quản lý':'Giáo viên'; b.className='badge'+(u.role==='quan_ly'?' boss':'');
+}
+
+function render(d){
+  DATA=d; setMe(d.user);
+  $('loading').classList.add('hidden'); $('content').classList.remove('hidden');
+  const mb=$('monthBar'); mb.innerHTML='<label>Tháng</label>';
+  if(!d.months.length){const e=$('appErr');e.textContent='Chưa có dữ liệu lương.';e.classList.remove('hidden');return}
+  d.months.forEach(m=>{const b=document.createElement('button');b.className='chip';b.textContent=m;b.onclick=()=>{curMonth=m;draw()};mb.appendChild(b)});
+  curMonth=d.months[d.months.length-1];
+  curTeacher = d.user.role==='quan_ly' ? '__ALL__' : d.user.name;
+  draw();
+}
+
+function draw(){
+  const d=DATA, boss=d.user.role==='quan_ly';
+  [...$('monthBar').querySelectorAll('.chip')].forEach(b=>b.classList.toggle('on',b.textContent===curMonth));
+  const tb=$('teacherBar');
+  if(boss){
+    tb.classList.remove('hidden'); tb.innerHTML='<label>Giáo viên</label>';
+    const names=[...new Set(d.tongHop.filter(r=>r.thang===curMonth).map(r=>r.giaoVien))];
+    if(curTeacher!=='__ALL__' && !names.includes(curTeacher)) curTeacher='__ALL__';
+    [['__ALL__','Tất cả'],...names.map(n=>[n,n])].forEach(([v,t])=>{
+      const b=document.createElement('button');b.className='chip t'+(v===curTeacher?' on':'');b.textContent=t;b.onclick=()=>{curTeacher=v;draw()};tb.appendChild(b)});
+  }
+  if(boss && curTeacher==='__ALL__'){ drawOverview(); } else { drawDetail(curTeacher); }
+}
+
+function drawOverview(){
+  $('detail').classList.add('hidden'); $('overview').classList.remove('hidden');
+  const rows=DATA.tongHop.filter(r=>r.thang===curMonth);
+  const s=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
+  $('ovTitle').textContent='Tổng quan lương '+curMonth.toLowerCase();
+  $('ovDay').textContent=dong(s('luongDay')); $('ovDayK').textContent=fmt(s('luongDay'))+' nghìn đ';
+  $('ovDt').textContent=dong(s('luongDaoTao')); $('ovDtK').textContent=fmt(s('luongDaoTao'))+' nghìn đ';
+  $('ovTong').textContent=dong(s('tong')); $('ovTongK').textContent=fmt(s('tong'))+' nghìn đ · '+rows.length+' giáo viên';
+  $('ovBody').innerHTML=rows.map(r=>`<tr><td><span class="link" data-n="${esc(r.giaoVien)}">${esc(r.giaoVien)}</span></td><td class="n">${fmt(r.luongDay)}</td><td class="n">${fmt(r.luongDaoTao)}</td><td class="n"><b>${fmt(r.tong)}</b></td></tr>`).join('')
+    +`<tr class="sum"><td>Tổng cộng</td><td class="n">${fmt(s('luongDay'))}</td><td class="n">${fmt(s('luongDaoTao'))}</td><td class="n">${fmt(s('tong'))}</td></tr>`;
+  $('ovBody').querySelectorAll('.link').forEach(a=>a.onclick=()=>{curTeacher=a.dataset.n;draw()});
+}
+
+function drawDetail(name){
+  $('overview').classList.add('hidden'); $('detail').classList.remove('hidden');
+  const lop=DATA.chiTiet.filter(r=>r.thang===curMonth && r.giaoVien===name);
+  const t=DATA.tongHop.find(r=>r.thang===curMonth && r.giaoVien===name) || {luongDay:lop.reduce((a,r)=>a+r.luong,0),luongDaoTao:0,tong:lop.reduce((a,r)=>a+r.luong,0),ghiChu:''};
+  const boss=DATA.user.role==='quan_ly';
+  $('dtTitle').textContent=(boss?name:'Xin chào, '+name)+' 👋';
+  $('dtSub').textContent='Bảng lương '+curMonth.toLowerCase()+' · '+lop.length+' lớp';
+  $('cDay').textContent=dong(t.luongDay); $('cDayK').textContent=fmt(t.luongDay)+' nghìn đ';
+  $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?fmt(t.luongDaoTao)+' nghìn đ':'Không áp dụng tháng này';
+  $('cTong').textContent=dong(t.tong); $('cTongK').textContent=fmt(t.tong)+' nghìn đ';
+  const sumL=lop.reduce((a,r)=>a+r.soLuot,0), sumT=lop.reduce((a,r)=>a+r.luong,0);
+  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill">${esc(r.lop)}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(r.luong)}</td></tr>`).join('')
+    +`<tr class="sum"><td>Cộng</td><td class="n">${fmt(sumL)}</td><td></td><td class="n">${fmt(sumT)}</td></tr>`;
+  const n=$('dtNote'); if(t.ghiChu){n.textContent='Ghi chú lương đào tạo: '+t.ghiChu;n.classList.remove('hidden')}else n.classList.add('hidden');
+  const e=lop[0];
+  $('exLop').textContent=e?`Ví dụ lớp ${e.lop}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(e.luong)} nghìn đ`:'';
+  $('exDay').textContent=lop.length?lop.map(r=>fmt(r.luong)).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
+  $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này bạn không có lương đào tạo.';
+  $('exTong').textContent=`${fmt(t.luongDay)} + ${fmt(t.luongDaoTao)} = ${fmt(t.tong)} nghìn đ (${dong(t.tong)})`;
+}
+
+/* ===== Dữ liệu mẫu để xem thử giao diện (không phải số thật) ===== */
+function startDemo(boss){
+  const ct=[['Tháng 10','Giáo viên A','2k9 (1)',210,23,4830],['Tháng 10','Giáo viên A','2k9 (3)',400,16.67,6668],['Tháng 10','Giáo viên B','2k10 (2)',260,23,5980],
+    ['Tháng 11','Giáo viên A','2k9 (1)',220,23,5060],['Tháng 11','Giáo viên A','2k9 (3)',450,16.67,7502],['Tháng 11','Giáo viên A','2k10 (1)',240,23,5520],
+    ['Tháng 11','Giáo viên B','2k10 (2)',280,23,6440],['Tháng 11','Giáo viên B','2k9 (4)',90,16.67,1500]]
+    .map(r=>({thang:r[0],giaoVien:r[1],lop:r[2],soLuot:r[3],donGia:r[4],luong:r[5]}));
+  const th=[['Tháng 10','Giáo viên A',11498,1380,12878,'3% tính trên lương các lớp của Giáo viên A'],['Tháng 10','Giáo viên B',5980,0,5980,''],
+    ['Tháng 11','Giáo viên A',18082,2170,20252,'3% tính trên lương các lớp của Giáo viên A'],['Tháng 11','Giáo viên B',7940,0,7940,'']]
+    .map(r=>({thang:r[0],giaoVien:r[1],luongDay:r[2],luongDaoTao:r[3],tong:r[4],ghiChu:r[5]}));
+  const name='Giáo viên A';
+  const d={ok:true,user:{name:boss?'Sếp (mẫu)':name,role:boss?'quan_ly':'giao_vien',picture:''},months:['Tháng 10','Tháng 11'],
+    chiTiet:boss?ct:ct.filter(r=>r.giaoVien===name),tongHop:boss?th:th.filter(r=>r.giaoVien===name)};
+  $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
+  render(d);
+}
+</script>
+</body>
+</html>
