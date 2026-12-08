@@ -195,6 +195,7 @@ const dong = v => new Intl.NumberFormat('vi-VN').format(Math.round((v||0)*1000))
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA=null, curMonth=null, curTeacher=null, TOKEN=null;
 const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+const lopName = s => { const m=String(s||'').match(/(\d+)\s*k\s*(\d+)\s*\(?\s*(\d+)\s*\)?/i) || String(s||'').match(/k\s*(\d+)\s*\(?\s*(\d+)\s*\)?/i); if(!m) return String(s||''); const k=m.length===4?m[1]+'K'+m[2]:'K'+m[1], n=m.length===4?m[3]:m[2]; return 'TSA '+k+' ONLINE - LỚP '+n; };
 function xhOf(name){const v=((DATA&&DATA.xungHo&&DATA.xungHo[name])||(DATA&&DATA.user.name===name&&DATA.user.xungHo)||'').trim().toLowerCase();return v==='thầy'||v==='cô'?v:'thầy cô';}
 
 function store(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
@@ -304,11 +305,11 @@ function drawDetail(name){
   $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?fmt(t.luongDaoTao)+' nghìn đ':'Không áp dụng tháng này';
   $('cTong').textContent=dong(t.tong); $('cTongK').textContent=fmt(t.tong)+' nghìn đ';
   const sumL=lop.reduce((a,r)=>a+r.soLuot,0), sumT=lop.reduce((a,r)=>a+r.luong,0);
-  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill">${esc(r.lop)}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(r.luong)}</td></tr>`).join('')
+  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill">${esc(lopName(r.lop))}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(r.luong)}</td></tr>`).join('')
     +`<tr class="sum"><td>Cộng</td><td class="n">${fmt(sumL)}</td><td></td><td class="n">${fmt(sumT)}</td></tr>`;
   const n=$('dtNote'); if(t.ghiChu){n.textContent='Ghi chú lương đào tạo: '+t.ghiChu;n.classList.remove('hidden')}else n.classList.add('hidden');
   const e=lop[0];
-  $('exLop').textContent=e?`Ví dụ lớp ${e.lop}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(e.luong)} nghìn đ`:'';
+  $('exLop').textContent=e?`Ví dụ lớp ${lopName(e.lop)}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(e.luong)} nghìn đ`:'';
   $('exDay').textContent=lop.length?lop.map(r=>fmt(r.luong)).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
   $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này '+xh+' không có lương đào tạo.';
   $('exTong').textContent=`${fmt(t.luongDay)} + ${fmt(t.luongDaoTao)} = ${fmt(t.tong)} nghìn đ (${dong(t.tong)})`;
