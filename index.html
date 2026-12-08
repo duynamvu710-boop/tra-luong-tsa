@@ -6,6 +6,8 @@
 <title>Tra cứu lương giáo viên TSA</title>
 <meta name="claude:search" content="Trang tra cứu lương cho giáo viên: đăng nhập bằng Google, xem lương dạy, lương đào tạo và tổng lương theo tháng, chi tiết từng lớp và cách tính. Tài khoản quản lý xem tổng quan lương tất cả giáo viên. Giao diện tông màu dịu xanh lá nhạt, kem và đào.">
 
+<link rel="icon" href="https://danhgiatuduy.online/TSA/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://danhgiatuduy.online/TSA/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -41,7 +43,8 @@
   /* Đầu trang */
   .top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
   .brand{display:flex;align-items:center;gap:12px}
-  .brand .logo{width:46px;height:46px;border-radius:15px;font-size:20px;margin:0}
+  .brand img{height:38px;width:auto;display:block}
+  .login-logo{width:170px;height:auto;display:block;margin:0 auto 20px}
   .brand h2{font-size:18px;margin:0}
   .brand span{font-size:13px;color:var(--muted)}
   .me{display:flex;align-items:center;gap:10px;background:var(--card);padding:6px 8px 6px 6px;border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--line)}
@@ -113,9 +116,9 @@
   <!-- MÀN HÌNH ĐĂNG NHẬP -->
   <section id="loginView" class="login">
     <div class="login-card">
-      <div class="logo">₫</div>
+      <img class="login-logo" src="https://danhgiatuduy.online/TSA/logo/logo-light-full.png" alt="TSA">
       <h1>Tra cứu lương giáo viên TSA</h1>
-      <p>Đăng nhập bằng Gmail đã đăng ký với trung tâm để xem bảng lương của bạn.</p>
+      <p>Kính chào thầy cô! Thầy cô vui lòng đăng nhập bằng Gmail đã đăng ký với trung tâm để xem bảng lương của mình.</p>
       <div id="gbtn"></div>
       <div id="loginErr" class="err hidden"></div>
       <div id="demoBox" class="hidden">
@@ -123,14 +126,14 @@
         <button class="demo-btn" type="button" data-boss="1">Xem thử: quản lý</button>
         <div class="small" style="margin-top:8px">Dữ liệu mẫu, không phải số thật.</div>
       </div>
-      <div class="small">Mỗi giáo viên chỉ xem được bảng lương của chính mình.<br>Thông tin được lấy trực tiếp từ bảng lương của trung tâm.</div>
+      <div class="small">Mỗi thầy cô chỉ xem được bảng lương của chính mình.<br>Thông tin được lấy trực tiếp từ bảng lương của trung tâm.</div>
     </div>
   </section>
 
   <!-- MÀN HÌNH CHÍNH -->
   <section id="appView" class="hidden">
     <div class="top">
-      <div class="brand"><div class="logo">₫</div><div><h2>Bảng lương giáo viên TSA</h2><span>Đơn vị trong bảng: nghìn đồng</span></div></div>
+      <div class="brand"><img src="https://danhgiatuduy.online/TSA/logo/logo-light-full.png" alt="TSA"><div><h2>Bảng lương giáo viên TSA</h2><span>Đơn vị trong bảng: nghìn đồng</span></div></div>
       <div class="me"><span id="meAv"></span><div><b id="meName"></b> <span id="meBadge" class="badge"></span></div><button class="out" id="logout" type="button">Đăng xuất</button></div>
     </div>
 
@@ -165,10 +168,10 @@
           <div id="dtNote" class="note hidden"></div>
         </div>
         <div class="how">
-          <h4>Lương của bạn được tính như thế nào?</h4>
+          <h4 id="howTitle">Lương được tính như thế nào?</h4>
           <div class="step s1"><div class="num">1</div><div><b>Đếm số lượt giảng dạy</b><p>1 lượt = 1 học sinh có mặt trong 1 buổi. Mỗi buổi, số lượt = sĩ số lớp − số học sinh vắng; cộng tất cả các buổi trong tháng của lớp đó.</p></div></div>
           <div class="step s2"><div class="num">2</div><div><b>Tính tiền từng lớp</b><p>Thành tiền = số lượt giảng dạy × lương 1 lượt. Lương 1 lượt tính theo số buổi học mỗi tuần của lớp:</p><p>• Lớp 2 buổi/tuần: 25.000 đ/buổi/học sinh × 92% (trừ 8% VAT) = <b style="display:inline;margin:0">23.000 đ</b>.<br>• Lớp 3 buổi/tuần: <b style="display:inline;margin:0">16.670 đ</b>/buổi/học sinh.</p><span class="ex" id="exLop"></span></div></div>
-          <div class="step s3"><div class="num">3</div><div><b>Cộng lương dạy</b><p>Lương dạy = tổng thành tiền của tất cả các lớp bạn dạy trong tháng.</p><span class="ex" id="exDay"></span></div></div>
+          <div class="step s3"><div class="num">3</div><div><b>Cộng lương dạy</b><p>Lương dạy = tổng thành tiền của tất cả các lớp <span class="xh">thầy cô</span> dạy trong tháng.</p><span class="ex" id="exDay"></span></div></div>
           <div class="step s4"><div class="num">4</div><div><b>Lương đào tạo (chỉ giáo viên dẫn dắt)</b><p>Giáo viên dẫn dắt được thêm 3%: lấy tổng lương các lớp được tính ÷ 0,25 × 3%. Các lớp được tính ghi trong phần ghi chú ở bảng trên.</p><span class="ex" id="exDt"></span></div></div>
           <div class="step s5"><div class="num">5</div><div><b>Tổng lương nhận</b><p>Tổng lương = lương dạy + lương đào tạo. Các số trong bảng tính theo đơn vị nghìn đồng.</p><span class="ex" id="exTong"></span></div></div>
         </div>
@@ -176,7 +179,7 @@
     </div>
   </section>
 
-  <footer>Có thắc mắc về bảng lương, vui lòng liên hệ quản lý trung tâm.</footer>
+  <footer>Thầy cô có thắc mắc về bảng lương, vui lòng liên hệ quản lý trung tâm.</footer>
 </div>
 
 <script>
@@ -191,6 +194,8 @@ const fmt = v => new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format
 const dong = v => new Intl.NumberFormat('vi-VN').format(Math.round((v||0)*1000)) + ' đ';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA=null, curMonth=null, curTeacher=null, TOKEN=null;
+const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
+function xhOf(name){const v=((DATA&&DATA.xungHo&&DATA.xungHo[name])||(DATA&&DATA.user.name===name&&DATA.user.xungHo)||'').trim().toLowerCase();return v==='thầy'||v==='cô'?v:'thầy cô';}
 
 function store(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
@@ -290,7 +295,10 @@ function drawDetail(name){
   const lop=DATA.chiTiet.filter(r=>r.thang===curMonth && r.giaoVien===name);
   const t=DATA.tongHop.find(r=>r.thang===curMonth && r.giaoVien===name) || {luongDay:lop.reduce((a,r)=>a+r.luong,0),luongDaoTao:0,tong:lop.reduce((a,r)=>a+r.luong,0),ghiChu:''};
   const boss=DATA.user.role==='quan_ly';
-  $('dtTitle').textContent=(boss?name:'Xin chào, '+name)+' 👋';
+  const xh=xhOf(name), sn=name.trim().split(/\s+/).slice(-2).join(' ');
+  $('dtTitle').textContent=boss?(cap(xh)+' '+name):('Kính chào '+xh+' '+sn+'!');
+  $('howTitle').textContent=boss?('Cách tính lương của '+xh+' '+sn):('Lương của '+xh+' được tính như thế nào?');
+  document.querySelectorAll('.xh').forEach(x=>x.textContent=xh);
   $('dtSub').textContent='Bảng lương '+curMonth.toLowerCase()+' · '+lop.length+' lớp';
   $('cDay').textContent=dong(t.luongDay); $('cDayK').textContent=fmt(t.luongDay)+' nghìn đ';
   $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?fmt(t.luongDaoTao)+' nghìn đ':'Không áp dụng tháng này';
@@ -302,7 +310,7 @@ function drawDetail(name){
   const e=lop[0];
   $('exLop').textContent=e?`Ví dụ lớp ${e.lop}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(e.luong)} nghìn đ`:'';
   $('exDay').textContent=lop.length?lop.map(r=>fmt(r.luong)).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
-  $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này bạn không có lương đào tạo.';
+  $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này '+xh+' không có lương đào tạo.';
   $('exTong').textContent=`${fmt(t.luongDay)} + ${fmt(t.luongDaoTao)} = ${fmt(t.tong)} nghìn đ (${dong(t.tong)})`;
 }
 
@@ -316,7 +324,7 @@ function startDemo(boss){
     ['Tháng 11','Giáo viên A',18082,2170,20252,'3% tính trên lương các lớp của Giáo viên A'],['Tháng 11','Giáo viên B',7940,0,7940,'']]
     .map(r=>({thang:r[0],giaoVien:r[1],luongDay:r[2],luongDaoTao:r[3],tong:r[4],ghiChu:r[5]}));
   const name='Giáo viên A';
-  const d={ok:true,user:{name:boss?'Sếp (mẫu)':name,role:boss?'quan_ly':'giao_vien',picture:''},months:['Tháng 10','Tháng 11'],
+  const d={ok:true,xungHo:{'Giáo viên A':'Thầy','Giáo viên B':'Cô'},user:{name:boss?'Sếp (mẫu)':name,role:boss?'quan_ly':'giao_vien',xungHo:'Thầy',picture:''},months:['Tháng 10','Tháng 11'],
     chiTiet:boss?ct:ct.filter(r=>r.giaoVien===name),tongHop:boss?th:th.filter(r=>r.giaoVien===name)};
   $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
   render(d);
