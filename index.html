@@ -60,8 +60,8 @@
   .bar label{font-size:13px;color:var(--muted);margin-right:4px}
   .chip{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);transition:.15s}
   .chip:hover{border-color:var(--sage)}
-  .chip.on{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
-  .chip.t.on{background:#8b7fb5;border-color:#8b7fb5}
+  .chip.on{background:linear-gradient(90deg,#3f9a73,#4f9fb8);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(63,154,115,.25)}
+  .chip.t.on{background:linear-gradient(90deg,#8b7fb5,#b08fc9);box-shadow:0 4px 12px rgba(139,127,181,.25)}
 
   /* Thẻ tổng */
   .hello{margin:18px 0 16px}
@@ -70,26 +70,35 @@
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
   .card{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden}
   .card::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;opacity:.55}
-  .card.c1::after{background:var(--sky-l)} .card.c2::after{background:var(--peach-l)} .card.c3::after{background:var(--sage-l)}
+  .card.c1::after{background:#cfe3f3} .card.c2::after{background:#fbd9c4} .card.c3::after{background:#cfe8dc}
+  .card.c1{background:linear-gradient(135deg,#e8f2fb,#ffffff 70%);border-top:4px solid #5b9bd5}
+  .card.c2{background:linear-gradient(135deg,#fdeee3,#ffffff 70%);border-top:4px solid #ee8b5b}
+  .card.c1 .vl{color:#2f6fa8} .card.c2 .vl{color:#c8622f}
   .card .lb{font-size:13px;color:var(--muted);position:relative;z-index:1}
   .card .vl{font-size:26px;font-weight:700;margin:6px 0 2px;position:relative;z-index:1;letter-spacing:-.3px}
   .card .sub{font-size:12px;color:var(--muted);position:relative;z-index:1}
-  .card.c3{background:linear-gradient(135deg,#f0f7f3,#ffffff)}
-  .card.c3 .vl{color:var(--sage-d)}
+  .card.c3{background:linear-gradient(135deg,#dff1e7,#ffffff 70%);border-top:4px solid #3f9a73}
+  .card.c3 .vl{color:#2e8560}
 
   /* Bảng */
-  .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:6px 6px 10px;margin-bottom:18px;overflow-x:auto}
-  .panel h4{margin:14px 16px 8px;font-size:16px}
-  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-  th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:10px 16px;border-bottom:1px solid var(--line)}
-  td{padding:12px 16px;border-bottom:1px solid #f1ece5}
+  .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:6px 16px 16px;margin-bottom:18px;overflow-x:auto}
+  .panel h4{margin:14px 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .panel h4::before{content:"";width:6px;height:18px;border-radius:3px;background:linear-gradient(#3f9a73,#5b9bd5)}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:560px;border:1px solid #d9e3de;border-radius:12px;overflow:hidden}
+  th{text-align:left;font-weight:600;color:#fff;font-size:13px;padding:11px 16px;background:#3d9474;border-right:1px solid rgba(255,255,255,.3)}
+  td{padding:12px 16px;border-top:1px solid #e3ebe7;border-right:1px solid #e3ebe7}
+  th:last-child,td:last-child{border-right:none}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-  tr.sum td{font-weight:700;background:#faf8f4;border-bottom:none}
-  tbody tr:hover td{background:#fbfaf7}
-  .pill{display:inline-block;background:var(--sky-l);color:#4f7896;border-radius:8px;padding:3px 9px;font-weight:600;font-size:13px}
+  tbody tr:nth-child(even) td{background:#f6faf8}
+  tbody tr:hover td{background:#eaf5ef}
+  tr.sum td{font-weight:700;background:#fff2e6!important;color:#9a4f22;border-top:2px solid #f2c4a8}
+  .pill{display:inline-block;border-radius:8px;padding:4px 10px;font-weight:600;font-size:12.5px;letter-spacing:.2px}
+  .pill.k9{background:#e3f1fb;color:#2f6fa8;border:1px solid #c3def3}
+  .pill.k10{background:#fdeadf;color:#b9582a;border:1px solid #f6cdb5}
+  .pill.kx{background:#efeaf8;color:#6d5a9c;border:1px solid #ddd3f0}
   .link{color:var(--sage-d);cursor:pointer;font-weight:600}
   .link:hover{text-decoration:underline}
-  .note{margin:6px 16px 6px;font-size:13px;color:var(--muted);background:var(--peach-l);border-radius:10px;padding:10px 12px}
+  .note{margin:12px 0 0;font-size:13px;color:var(--muted);background:var(--peach-l);border-radius:10px;padding:10px 12px}
 
   /* Cách tính */
   .how{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:20px 22px}
@@ -196,6 +205,7 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 let DATA=null, curMonth=null, curTeacher=null, TOKEN=null;
 const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
 const lopName = s => { const m=String(s||'').match(/(\d+)\s*k\s*(\d+)\s*\(?\s*(\d+)\s*\)?/i) || String(s||'').match(/k\s*(\d+)\s*\(?\s*(\d+)\s*\)?/i); if(!m) return String(s||''); const k=m.length===4?m[1]+'K'+m[2]:'K'+m[1], n=m.length===4?m[3]:m[2]; return 'TSA '+k+' ONLINE - LỚP '+n; };
+const pillCls = s => /k\s*9/i.test(s)?'k9':/k\s*10/i.test(s)?'k10':'kx';
 function xhOf(name){const v=((DATA&&DATA.xungHo&&DATA.xungHo[name])||(DATA&&DATA.user.name===name&&DATA.user.xungHo)||'').trim().toLowerCase();return v==='thầy'||v==='cô'?v:'thầy cô';}
 
 function store(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
@@ -304,13 +314,13 @@ function drawDetail(name){
   $('cDay').textContent=dong(t.luongDay); $('cDayK').textContent=fmt(t.luongDay)+' nghìn đ';
   $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?fmt(t.luongDaoTao)+' nghìn đ':'Không áp dụng tháng này';
   $('cTong').textContent=dong(t.tong); $('cTongK').textContent=fmt(t.tong)+' nghìn đ';
-  const sumL=lop.reduce((a,r)=>a+r.soLuot,0), sumT=lop.reduce((a,r)=>a+r.luong,0);
-  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill">${esc(lopName(r.lop))}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(r.luong)}</td></tr>`).join('')
+  const sumL=lop.reduce((a,r)=>a+r.soLuot,0), sumT=lop.reduce((a,r)=>a+Math.round(r.luong),0);
+  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill ${pillCls(r.lop)}">${esc(lopName(r.lop))}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(Math.round(r.luong))}</td></tr>`).join('')
     +`<tr class="sum"><td>Cộng</td><td class="n">${fmt(sumL)}</td><td></td><td class="n">${fmt(sumT)}</td></tr>`;
   const n=$('dtNote'); if(t.ghiChu){n.textContent='Ghi chú lương đào tạo: '+t.ghiChu;n.classList.remove('hidden')}else n.classList.add('hidden');
   const e=lop[0];
-  $('exLop').textContent=e?`Ví dụ lớp ${lopName(e.lop)}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(e.luong)} nghìn đ`:'';
-  $('exDay').textContent=lop.length?lop.map(r=>fmt(r.luong)).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
+  $('exLop').textContent=e?`Ví dụ lớp ${lopName(e.lop)}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(Math.round(e.luong))} nghìn đ`:'';
+  $('exDay').textContent=lop.length?lop.map(r=>fmt(Math.round(r.luong))).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
   $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này '+xh+' không có lương đào tạo.';
   $('exTong').textContent=`${fmt(t.luongDay)} + ${fmt(t.luongDaoTao)} = ${fmt(t.tong)} nghìn đ (${dong(t.tong)})`;
 }
