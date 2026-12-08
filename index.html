@@ -13,7 +13,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root{
-    --bg:#f6f3ee; --card:#ffffff; --ink:#3d4852; --muted:#7b8794; --line:#e8e2d9;
+    --bg:#f5f7f5; --card:#ffffff; --ink:#1f2937; --muted:#5b6673; --line:#e2e8e4;
     --sage:#8fb8a6; --sage-d:#5f9480; --sage-l:#e6f1ec;
     --sky:#a9c6dc; --sky-l:#e9f2f8;
     --peach:#f2c4a8; --peach-l:#fcefe6;
@@ -61,7 +61,7 @@
   .chip{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);transition:.15s}
   .chip:hover{border-color:var(--sage)}
   .chip.on{background:linear-gradient(90deg,#3f9a73,#4f9fb8);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(63,154,115,.25)}
-  .chip.t.on{background:linear-gradient(90deg,#8b7fb5,#b08fc9);box-shadow:0 4px 12px rgba(139,127,181,.25)}
+  .chip.t.on{background:#347d68;box-shadow:0 4px 12px rgba(52,125,104,.25)}
 
   /* Thẻ tổng */
   .hello{margin:18px 0 16px}
@@ -73,30 +73,33 @@
   .card.c1::after{background:#cfe3f3} .card.c2::after{background:#fbd9c4} .card.c3::after{background:#cfe8dc}
   .card.c1{background:linear-gradient(135deg,#e8f2fb,#ffffff 70%);border-top:4px solid #5b9bd5}
   .card.c2{background:linear-gradient(135deg,#fdeee3,#ffffff 70%);border-top:4px solid #ee8b5b}
-  .card.c1 .vl{color:#2f6fa8} .card.c2 .vl{color:#c8622f}
+  .card.c1 .vl{color:#25638a} .card.c2 .vl{color:#b45309}
   .card .lb{font-size:13px;color:var(--muted);position:relative;z-index:1}
   .card .vl{font-size:26px;font-weight:700;margin:6px 0 2px;position:relative;z-index:1;letter-spacing:-.3px}
   .card .sub{font-size:12px;color:var(--muted);position:relative;z-index:1}
-  .card.c3{background:linear-gradient(135deg,#dff1e7,#ffffff 70%);border-top:4px solid #3f9a73}
-  .card.c3 .vl{color:#2e8560}
+  .card.c3{background:linear-gradient(135deg,#1f7a57,#2f9a72);border:none;border-top:4px solid #166534;box-shadow:0 10px 26px rgba(22,101,52,.25)}
+  .card.c3 .lb,.card.c3 .sub{color:#e6f6ee}
+  .card.c3 .vl{color:#fff;font-size:30px}
+  .card.c3::after{background:rgba(255,255,255,.18)!important}
 
   /* Bảng */
   .panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:6px 16px 16px;margin-bottom:18px;overflow-x:auto}
   .panel h4{margin:14px 0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
   .panel h4::before{content:"";width:6px;height:18px;border-radius:3px;background:linear-gradient(#3f9a73,#5b9bd5)}
-  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:560px;border:1px solid #d9e3de;border-radius:12px;overflow:hidden}
-  th{text-align:left;font-weight:600;color:#fff;font-size:13px;padding:11px 16px;background:#3d9474;border-right:1px solid rgba(255,255,255,.3)}
-  td{padding:12px 16px;border-top:1px solid #e3ebe7;border-right:1px solid #e3ebe7}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:560px;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden}
+  th{text-align:left;font-weight:600;color:#fff;font-size:13px;padding:12px 16px;background:#347d68;border-right:1px solid rgba(255,255,255,.3)}
+  td{padding:12px 16px;border-top:1px solid #cbd5e1;border-right:1px solid #dbe3ea}
   th:last-child,td:last-child{border-right:none}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-  tbody tr:nth-child(even) td{background:#f6faf8}
+  tbody tr:nth-child(even) td{background:#f1f5f9}
   tbody tr:hover td{background:#eaf5ef}
   tr.sum td{font-weight:700;background:#fff2e6!important;color:#9a4f22;border-top:2px solid #f2c4a8}
   .pill{display:inline-block;border-radius:8px;padding:4px 10px;font-weight:600;font-size:12.5px;letter-spacing:.2px}
   .pill.k9{background:#e3f1fb;color:#2f6fa8;border:1px solid #c3def3}
   .pill.k10{background:#fdeadf;color:#b9582a;border:1px solid #f6cdb5}
   .pill.kx{background:#efeaf8;color:#6d5a9c;border:1px solid #ddd3f0}
-  .link{color:var(--sage-d);cursor:pointer;font-weight:600}
+  .link{color:#25638a;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .link::after{content:"Xem chi tiết →";font-size:11.5px;font-weight:600;color:#347d68;background:#e6f3ee;border-radius:999px;padding:2px 8px}
   .link:hover{text-decoration:underline}
   .note{margin:12px 0 0;font-size:13px;color:var(--muted);background:var(--peach-l);border-radius:10px;padding:10px 12px}
 
@@ -109,14 +112,14 @@
   .s1 .num{background:var(--sky-l);color:#4f7896} .s2 .num{background:var(--sage-l);color:var(--sage-d)}
   .s3 .num{background:var(--lav-l);color:#6d5a9c} .s4 .num{background:var(--peach-l);color:#9a5a37} .s5 .num{background:#eef2e4;color:#6b7d43}
   .step b{display:block;margin-bottom:3px;font-size:14.5px}
-  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-  .ex{display:inline-block;margin-top:6px;background:#f7f5f0;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .step p{margin:0;color:#4b5563;font-size:14.5px;line-height:1.65}
+  .ex{display:inline-block;margin-top:8px;background:#eef6f2;border-left:3px solid #347d68;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#1f2937;font-variant-numeric:tabular-nums}
 
   .loading{text-align:center;color:var(--muted);padding:60px 0}
   .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--sage-l);border-top-color:var(--sage);animation:s 1s linear infinite;margin:0 auto 12px}
   @keyframes s{to{transform:rotate(360deg)}}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
-  @media (max-width:720px){.cards{grid-template-columns:1fr}.card .vl{font-size:23px}}
+  @media (max-width:720px){.wrap{padding:16px 12px 40px}.cards{grid-template-columns:1fr}.card .vl{font-size:24px}.card.c3{order:-1}.card.c3 .vl{font-size:28px}.panel{padding:6px 10px 12px}th,td{padding:10px 10px}table{min-width:520px}td:first-child,th:first-child{position:sticky;left:0;z-index:1}th:first-child{background:#347d68}td:first-child{background:#fff}}
 </style>
 </head>
 <body>
@@ -142,7 +145,7 @@
   <!-- MÀN HÌNH CHÍNH -->
   <section id="appView" class="hidden">
     <div class="top">
-      <div class="brand"><img src="https://danhgiatuduy.online/TSA/logo/logo-light-full.png" alt="TSA"><div><h2>Bảng lương giáo viên TSA</h2><span>Đơn vị trong bảng: nghìn đồng</span></div></div>
+      <div class="brand"><img src="https://danhgiatuduy.online/TSA/logo/logo-light-full.png" alt="TSA"><div><h2>Bảng lương giáo viên TSA</h2><span>Trung tâm luyện thi TSA</span></div></div>
       <div class="me"><span id="meAv"></span><div><b id="meName"></b> <span id="meBadge" class="badge"></span></div><button class="out" id="logout" type="button">Đăng xuất</button></div>
     </div>
 
@@ -161,7 +164,7 @@
           <div class="card c3"><div class="lb">Tổng chi lương</div><div class="vl" id="ovTong"></div><div class="sub" id="ovTongK"></div></div>
         </div>
         <div class="panel"><h4>Lương từng giáo viên</h4>
-          <table><thead><tr><th>Giáo viên</th><th class="n">Lương dạy</th><th class="n">Lương đào tạo</th><th class="n">Tổng lương</th></tr></thead><tbody id="ovBody"></tbody></table>
+          <table><thead><tr><th>Giáo viên</th><th class="n">Lương dạy (đ)</th><th class="n">Lương đào tạo (đ)</th><th class="n">Tổng lương (đ)</th></tr></thead><tbody id="ovBody"></tbody></table>
         </div>
       </div>
 
@@ -173,7 +176,7 @@
           <div class="card c3"><div class="lb">Tổng lương nhận</div><div class="vl" id="cTong"></div><div class="sub" id="cTongK"></div></div>
         </div>
         <div class="panel"><h4>Chi tiết theo lớp</h4>
-          <table><thead><tr><th>Lớp</th><th class="n">Số lượt giảng dạy</th><th class="n">Lương 1 lượt</th><th class="n">Thành tiền</th></tr></thead><tbody id="dtBody"></tbody></table>
+          <table><thead><tr><th>Lớp</th><th class="n">Số lượt giảng dạy</th><th class="n">Lương 1 lượt (đ)</th><th class="n">Thành tiền (đ)</th></tr></thead><tbody id="dtBody"></tbody></table>
           <div id="dtNote" class="note hidden"></div>
         </div>
         <div class="how">
@@ -182,7 +185,7 @@
           <div class="step s2"><div class="num">2</div><div><b>Tính tiền từng lớp</b><p>Thành tiền = số lượt giảng dạy × lương 1 lượt. Lương 1 lượt tính theo số buổi học mỗi tuần của lớp:</p><p>• Lớp 2 buổi/tuần: 25.000 đ/buổi/học sinh × 92% (trừ 8% VAT) = <b style="display:inline;margin:0">23.000 đ</b>.<br>• Lớp 3 buổi/tuần: <b style="display:inline;margin:0">16.670 đ</b>/buổi/học sinh.</p><span class="ex" id="exLop"></span></div></div>
           <div class="step s3"><div class="num">3</div><div><b>Cộng lương dạy</b><p>Lương dạy = tổng thành tiền của tất cả các lớp <span class="xh">thầy cô</span> dạy trong tháng.</p><span class="ex" id="exDay"></span></div></div>
           <div class="step s4"><div class="num">4</div><div><b>Lương đào tạo (chỉ giáo viên dẫn dắt)</b><p>Giáo viên dẫn dắt được thêm 3%: lấy tổng lương các lớp được tính ÷ 0,25 × 3%. Các lớp được tính ghi trong phần ghi chú ở bảng trên.</p><span class="ex" id="exDt"></span></div></div>
-          <div class="step s5"><div class="num">5</div><div><b>Tổng lương nhận</b><p>Tổng lương = lương dạy + lương đào tạo. Các số trong bảng tính theo đơn vị nghìn đồng.</p><span class="ex" id="exTong"></span></div></div>
+          <div class="step s5"><div class="num">5</div><div><b>Tổng lương nhận</b><p>Tổng lương = lương dạy + lương đào tạo. Số tiền làm tròn đến hàng nghìn đồng.</p><span class="ex" id="exTong"></span></div></div>
         </div>
       </div>
     </div>
@@ -201,6 +204,7 @@ const $ = id => document.getElementById(id);
 const configured = !CLIENT_ID.startsWith('DAN_') && !API_URL.startsWith('DAN_');
 const fmt = v => new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(v||0);
 const dong = v => new Intl.NumberFormat('vi-VN').format(Math.round((v||0)*1000)) + ' đ';
+const nd = v => new Intl.NumberFormat('vi-VN').format(Math.round((v||0)*1000));
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA=null, curMonth=null, curTeacher=null, TOKEN=null;
 const cap = s => s ? s[0].toUpperCase()+s.slice(1) : s;
@@ -293,11 +297,11 @@ function drawOverview(){
   const rows=DATA.tongHop.filter(r=>r.thang===curMonth);
   const s=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
   $('ovTitle').textContent='Tổng quan lương '+curMonth.toLowerCase();
-  $('ovDay').textContent=dong(s('luongDay')); $('ovDayK').textContent=fmt(s('luongDay'))+' nghìn đ';
-  $('ovDt').textContent=dong(s('luongDaoTao')); $('ovDtK').textContent=fmt(s('luongDaoTao'))+' nghìn đ';
-  $('ovTong').textContent=dong(s('tong')); $('ovTongK').textContent=fmt(s('tong'))+' nghìn đ · '+rows.length+' giáo viên';
-  $('ovBody').innerHTML=rows.map(r=>`<tr><td><span class="link" data-n="${esc(r.giaoVien)}">${esc(r.giaoVien)}</span></td><td class="n">${fmt(r.luongDay)}</td><td class="n">${fmt(r.luongDaoTao)}</td><td class="n"><b>${fmt(r.tong)}</b></td></tr>`).join('')
-    +`<tr class="sum"><td>Tổng cộng</td><td class="n">${fmt(s('luongDay'))}</td><td class="n">${fmt(s('luongDaoTao'))}</td><td class="n">${fmt(s('tong'))}</td></tr>`;
+  $('ovDay').textContent=dong(s('luongDay')); $('ovDayK').textContent='Cộng lương các lớp';
+  $('ovDt').textContent=dong(s('luongDaoTao')); $('ovDtK').textContent='Phần dẫn dắt 3%';
+  $('ovTong').textContent=dong(s('tong')); $('ovTongK').textContent=rows.length+' giáo viên';
+  $('ovBody').innerHTML=rows.map(r=>`<tr><td><span class="link" data-n="${esc(r.giaoVien)}">${esc(r.giaoVien)}</span></td><td class="n">${nd(r.luongDay)}</td><td class="n">${nd(r.luongDaoTao)}</td><td class="n"><b>${nd(r.tong)}</b></td></tr>`).join('')
+    +`<tr class="sum"><td>Tổng cộng</td><td class="n">${nd(s('luongDay'))}</td><td class="n">${nd(s('luongDaoTao'))}</td><td class="n">${nd(s('tong'))}</td></tr>`;
   $('ovBody').querySelectorAll('.link').forEach(a=>a.onclick=()=>{curTeacher=a.dataset.n;draw()});
 }
 
@@ -311,31 +315,31 @@ function drawDetail(name){
   $('howTitle').textContent=boss?('Cách tính lương của '+xh+' '+sn):('Lương của '+xh+' được tính như thế nào?');
   document.querySelectorAll('.xh').forEach(x=>x.textContent=xh);
   $('dtSub').textContent='Bảng lương '+curMonth.toLowerCase()+' · '+lop.length+' lớp';
-  $('cDay').textContent=dong(t.luongDay); $('cDayK').textContent=fmt(t.luongDay)+' nghìn đ';
-  $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?fmt(t.luongDaoTao)+' nghìn đ':'Không áp dụng tháng này';
-  $('cTong').textContent=dong(t.tong); $('cTongK').textContent=fmt(t.tong)+' nghìn đ';
+  $('cDay').textContent=dong(t.luongDay); $('cDayK').textContent='Cộng '+lop.length+' lớp';
+  $('cDt').textContent=dong(t.luongDaoTao); $('cDtK').textContent=t.luongDaoTao?'Phần dẫn dắt 3%':'Không áp dụng tháng này';
+  $('cTong').textContent=dong(t.tong); $('cTongK').textContent='Lương dạy + lương đào tạo';
   const sumL=lop.reduce((a,r)=>a+r.soLuot,0), sumT=lop.reduce((a,r)=>a+Math.round(r.luong),0);
-  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill ${pillCls(r.lop)}">${esc(lopName(r.lop))}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${fmt(r.donGia)}</td><td class="n">${fmt(Math.round(r.luong))}</td></tr>`).join('')
-    +`<tr class="sum"><td>Cộng</td><td class="n">${fmt(sumL)}</td><td></td><td class="n">${fmt(sumT)}</td></tr>`;
+  $('dtBody').innerHTML=lop.map(r=>`<tr><td><span class="pill ${pillCls(r.lop)}">${esc(lopName(r.lop))}</span></td><td class="n">${fmt(r.soLuot)}</td><td class="n">${nd(r.donGia)}</td><td class="n">${nd(Math.round(r.luong))}</td></tr>`).join('')
+    +`<tr class="sum"><td>Cộng</td><td class="n">${fmt(sumL)}</td><td></td><td class="n">${nd(sumT)}</td></tr>`;
   const n=$('dtNote'); if(t.ghiChu){n.textContent='Ghi chú lương đào tạo: '+t.ghiChu;n.classList.remove('hidden')}else n.classList.add('hidden');
   const e=lop[0];
-  $('exLop').textContent=e?`Ví dụ lớp ${lopName(e.lop)}: ${fmt(e.soLuot)} × ${fmt(e.donGia)} = ${fmt(Math.round(e.luong))} nghìn đ`:'';
-  $('exDay').textContent=lop.length?lop.map(r=>fmt(Math.round(r.luong))).join(' + ')+' = '+fmt(t.luongDay)+' nghìn đ':'';
-  $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${fmt(t.luongDaoTao)} nghìn đ`:'Tháng này '+xh+' không có lương đào tạo.';
-  $('exTong').textContent=`${fmt(t.luongDay)} + ${fmt(t.luongDaoTao)} = ${fmt(t.tong)} nghìn đ (${dong(t.tong)})`;
+  $('exLop').textContent=e?`Ví dụ ${lopName(e.lop)}: ${fmt(e.soLuot)} lượt × ${nd(e.donGia)} đ = ${nd(Math.round(e.luong))} đ`:'';
+  $('exDay').textContent=lop.length?lop.map(r=>nd(Math.round(r.luong))).join(' + ')+' = '+dong(t.luongDay):'';
+  $('exDt').textContent=t.luongDaoTao?`Lương đào tạo tháng này: ${dong(t.luongDaoTao)}`:'Tháng này '+xh+' không có lương đào tạo.';
+  $('exTong').textContent=`${dong(t.luongDay)} + ${dong(t.luongDaoTao)} = ${dong(t.tong)}`;
 }
 
 /* ===== Dữ liệu mẫu để xem thử giao diện (không phải số thật) ===== */
 function startDemo(boss){
-  const ct=[['Tháng 10','Giáo viên A','2k9 (1)',210,23,4830],['Tháng 10','Giáo viên A','2k9 (3)',400,16.67,6668],['Tháng 10','Giáo viên B','2k10 (2)',260,23,5980],
-    ['Tháng 11','Giáo viên A','2k9 (1)',220,23,5060],['Tháng 11','Giáo viên A','2k9 (3)',450,16.67,7502],['Tháng 11','Giáo viên A','2k10 (1)',240,23,5520],
-    ['Tháng 11','Giáo viên B','2k10 (2)',280,23,6440],['Tháng 11','Giáo viên B','2k9 (4)',90,16.67,1500]]
+  const ct=[['Tháng 10','Nguyễn Văn An','2k9 (1)',210,23,4830],['Tháng 10','Nguyễn Văn An','2k9 (3)',400,16.67,6668],['Tháng 10','Trần Thị Bình','2k10 (2)',260,23,5980],
+    ['Tháng 11','Nguyễn Văn An','2k9 (1)',220,23,5060],['Tháng 11','Nguyễn Văn An','2k9 (3)',450,16.67,7502],['Tháng 11','Nguyễn Văn An','2k10 (1)',240,23,5520],
+    ['Tháng 11','Trần Thị Bình','2k10 (2)',280,23,6440],['Tháng 11','Trần Thị Bình','2k9 (4)',90,16.67,1500]]
     .map(r=>({thang:r[0],giaoVien:r[1],lop:r[2],soLuot:r[3],donGia:r[4],luong:r[5]}));
-  const th=[['Tháng 10','Giáo viên A',11498,1380,12878,'3% tính trên lương các lớp của Giáo viên A'],['Tháng 10','Giáo viên B',5980,0,5980,''],
-    ['Tháng 11','Giáo viên A',18082,2170,20252,'3% tính trên lương các lớp của Giáo viên A'],['Tháng 11','Giáo viên B',7940,0,7940,'']]
+  const th=[['Tháng 10','Nguyễn Văn An',11498,1380,12878,'3% tính trên lương các lớp của Văn An'],['Tháng 10','Trần Thị Bình',5980,0,5980,''],
+    ['Tháng 11','Nguyễn Văn An',18082,2170,20252,'3% tính trên lương các lớp của Văn An'],['Tháng 11','Trần Thị Bình',7940,0,7940,'']]
     .map(r=>({thang:r[0],giaoVien:r[1],luongDay:r[2],luongDaoTao:r[3],tong:r[4],ghiChu:r[5]}));
-  const name='Giáo viên A';
-  const d={ok:true,xungHo:{'Giáo viên A':'Thầy','Giáo viên B':'Cô'},user:{name:boss?'Sếp (mẫu)':name,role:boss?'quan_ly':'giao_vien',xungHo:'Thầy',picture:''},months:['Tháng 10','Tháng 11'],
+  const name='Nguyễn Văn An';
+  const d={ok:true,xungHo:{'Nguyễn Văn An':'Thầy','Trần Thị Bình':'Cô'},user:{name:boss?'Sếp (mẫu)':name,role:boss?'quan_ly':'giao_vien',xungHo:'Thầy',picture:''},months:['Tháng 10','Tháng 11'],
     chiTiet:boss?ct:ct.filter(r=>r.giaoVien===name),tongHop:boss?th:th.filter(r=>r.giaoVien===name)};
   $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
   render(d);
